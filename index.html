@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chutes &amp; Ladders — Grade 5 Unit 8: Divide Decimals</title>
+  <style>
+    :root {
+      --bg-1: #eef6ff;
+      --bg-2: #dbeafe;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --gold: #f59e0b;
+      --die-size: 96px;
+      --die-half: 48px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header.topbar {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      border: none;
+      color: #fff;
+      background: linear-gradient(180deg, #3b82f6, var(--primary-dark));
+      box-shadow: 0 4px 0 #1e3a8a;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      background: linear-gradient(180deg, #3b82f6, var(--primary-dark));
+    }
+
+    /* Stacked Fraction Styling */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.05;
+      font-weight: 800;
+    }
+
+    .frac .num {
+      padding: 0 4px 2px;
+      border-bottom: 2px solid currentColor;
+      display: block;
+    }
+
+    .frac .den {
+      padding: 2px 4px 0;
+      display: block;
+    }
+
+    /* Setup Screen */
+    .setup-panel {
+      max-width: 660px;
+      margin: 24px auto;
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+    }
+
+    .setup-panel h2 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+    }
+
+    .setup-panel p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .count-pills {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pill {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .pill.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary-dark);
+    }
+
+    .topic-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .player-inputs {
+      display: grid;
+      gap: 10px;
+    }
+
+    .player-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 9px 11px;
+    }
+
+    .avatar-preview {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .player-input-row input {
+      flex: 1;
+      min-width: 140px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .gender-toggle {
+      display: inline-flex;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .gender-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .gender-btn.boy.active {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .gender-btn.girl.active {
+      background: #fce7f3;
+      color: #be185d;
+    }
+
+    .rule-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Main Arena */
+    .arena {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.78fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .arena {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .board-card {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .board-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #1e293b;
+      background: #fff;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      width: 100%;
+      height: 100%;
+    }
+
+    .cell {
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      position: relative;
+      padding: 3px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .cell.c0 { background: #ffffff; }
+    .cell.c1 { background: #eff6ff; }
+    .cell.c2 { background: #fefce8; }
+    .cell.c3 { background: #f0fdf4; }
+
+    .cell.start-cell {
+      background: #dcfce7;
+    }
+
+    .cell.goal-cell {
+      background: linear-gradient(135deg, #fef08a, #fde047);
+    }
+
+    .cell.step-flash {
+      box-shadow: inset 0 0 0 3px #f59e0b;
+      background: #fef9c3 !important;
+    }
+
+    .cell-num {
+      font-size: clamp(0.62rem, 1.15vw, 0.85rem);
+      font-weight: 800;
+      color: #334155;
+      line-height: 1;
+      z-index: 2;
+    }
+
+    .cell-tag {
+      font-size: clamp(0.5rem, 0.9vw, 0.68rem);
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 5px;
+      align-self: flex-start;
+      z-index: 2;
+      line-height: 1.15;
+    }
+
+    .cell-tag.ladder {
+      background: rgba(22, 163, 74, 0.16);
+      color: #15803d;
+    }
+
+    .cell-tag.chute {
+      background: rgba(220, 38, 38, 0.15);
+      color: #b91c1c;
+    }
+
+    .cell-tag.goal {
+      background: #ca8a04;
+      color: #fff;
+    }
+
+    .overlay-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .tokens-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Kid Character Token */
+    .kid-token {
+      position: absolute;
+      width: 7.4%;
+      height: 8.6%;
+      min-width: 36px;
+      min-height: 42px;
+      transform: translate(-50%, -56%);
+      transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1), top 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.32));
+      z-index: 5;
+    }
+
+    .kid-token.active-turn {
+      z-index: 8;
+    }
+
+    .kid-token svg {
+      width: 82%;
+      height: 82%;
+      overflow: visible;
+    }
+
+    .kid-tag {
+      margin-top: -3px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 0.58rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.35;
+      white-space: nowrap;
+      border: 1.5px solid #fff;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.25);
+    }
+
+    .kid-token.hopping svg {
+      animation: kidHop 0.24s ease;
+    }
+
+    @keyframes kidHop {
+      0%   { transform: translateY(0) scale(1); }
+      45%  { transform: translateY(-12px) scale(1.14) rotate(-6deg); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .kid-token.sliding svg {
+      animation: kidSlide 0.55s ease-in-out;
+    }
+
+    @keyframes kidSlide {
+      0%   { transform: rotate(0deg) scale(1); }
+      25%  { transform: rotate(-18deg) scale(1.1); }
+      50%  { transform: rotate(18deg) scale(1.1); }
+      75%  { transform: rotate(-14deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    /* Side Control Panel */
+    .side-panel {
+      display: grid;
+      gap: 14px;
+    }
+
+    .panel-box {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
+    }
+
+    .turn-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .turn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+    }
+
+    .turn-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .status-banner {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1e293b;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+
+    .status-banner.good {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .status-banner.warn {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .status-banner.funny {
+      background: #fefce8;
+      border-color: #fde047;
+      color: #854d0e;
+    }
+
+    /* 3D Animated Die */
+    .die-stage {
+      height: 132px;
+      display: grid;
+      place-items: center;
+      perspective: 580px;
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .die-shadow {
+      position: absolute;
+      bottom: 6px;
+      width: 82px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.16);
+      filter: blur(3px);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .die-stage.rolling .die-shadow {
+      transform: scale(0.75);
+      opacity: 0.45;
+    }
+
+    .cube {
+      width: var(--die-size);
+      height: var(--die-size);
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-16deg) rotateY(22deg);
+      transition: transform 0.65s cubic-bezier(0.22, 1.28, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .cube.landed {
+      animation: dieBounce 0.32s ease;
+    }
+
+    @keyframes dieBounce {
+      0%   { scale: 1; }
+      50%  { scale: 1.13; }
+      100% { scale: 1; }
+    }
+
+    .face {
+      position: absolute;
+      width: var(--die-size);
+      height: var(--die-size);
+      background: linear-gradient(145deg, #ffffff, #f1f5f9);
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.9), inset 0 -3px 8px rgba(148, 163, 184, 0.25);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 13px;
+      place-items: center;
+    }
+
+    .face-1 { transform: rotateY(0deg) translateZ(var(--die-half)); }
+    .face-2 { transform: rotateY(90deg) translateZ(var(--die-half)); }
+    .face-3 { transform: rotateX(90deg) translateZ(var(--die-half)); }
+    .face-4 { transform: rotateX(-90deg) translateZ(var(--die-half)); }
+    .face-5 { transform: rotateY(-90deg) translateZ(var(--die-half)); }
+    .face-6 { transform: rotateY(180deg) translateZ(var(--die-half)); }
+
+    .pip {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #1e293b;
+      opacity: 0;
+    }
+
+    .face-6 .pip {
+      background: #dc2626;
+    }
+
+    .face-1 .p5 { opacity: 1; width: 19px; height: 19px; }
+    .face-2 .p1, .face-2 .p9 { opacity: 1; }
+    .face-3 .p1, .face-3 .p5, .face-3 .p9 { opacity: 1; }
+    .face-4 .p1, .face-4 .p3, .face-4 .p7, .face-4 .p9 { opacity: 1; }
+    .face-5 .p1, .face-5 .p3, .face-5 .p5, .face-5 .p7, .face-5 .p9 { opacity: 1; }
+    .face-6 .p1, .face-6 .p3, .face-6 .p4, .face-6 .p6, .face-6 .p7, .face-6 .p9 { opacity: 1; }
+
+    .roll-btn {
+      width: 100%;
+      padding: 13px 18px;
+      font-size: 1.05rem;
+      border-radius: 14px;
+    }
+
+    /* Scoreboard */
+    .scoreboard {
+      display: grid;
+      gap: 8px;
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      font-size: 0.92rem;
+    }
+
+    .score-row.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    .score-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .score-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .streak-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28);
+      border: 2px solid #e2e8f0;
+    }
+
+    .modal-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .lesson-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 6px 0 16px;
+      line-height: 1.55;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .choice-btn.correct {
+      border-color: var(--success);
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .choice-btn.wrong {
+      border-color: var(--danger);
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      color: #166534;
+    }
+
+    .feedback-box.bad {
+      background: #fef2f2;
+      border: 1.5px solid #fecaca;
+      color: #991b1b;
+    }
+
+    textarea.q-editor {
+      width: 100%;
+      min-height: 220px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      margin: 10px 0 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">Unit<br>8</div>
+        <div>
+          <h1>Chutes &amp; Ladders — Grade 5 Unit 8: Divide Decimals</h1>
+          <p>Reveal Math Chapter 8 (Lessons 8-1 to 8-6, Probe &amp; Review) • Race to Square 100!</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="soundBtn" type="button">Sound: On</button>
+        <button class="btn" id="editQuestionsBtn" type="button">Edit Questions</button>
+        <button class="btn" id="newGameBtn" type="button">New Game</button>
+      </div>
+    </header>
+
+    <!-- Player Setup Screen -->
+    <section class="setup-panel" id="setupPanel">
+      <h2>Set Up Players</h2>
+      <p>Choose 2 to 4 players or teams, enter names, pick <strong>Boy</strong> or <strong>Girl</strong>, and select a Chapter 8 lesson focus!</p>
+
+      <div class="field-group">
+        <label>Number of Players / Teams</label>
+        <div class="count-pills" id="countPills">
+          <button class="pill active" type="button" data-count="2">2 Players</button>
+          <button class="pill" type="button" data-count="3">3 Players</button>
+          <button class="pill" type="button" data-count="4">4 Players</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="lessonFilter">Unit 8 Lesson Filter (50 Textbook Problems)</label>
+        <select id="lessonFilter" class="topic-select">
+          <option value="ALL">All Unit 8 Lessons, Probe &amp; Review (50 Questions)</option>
+          <option value="8-1">Lesson 8-1: Division Patterns with Decimals and Powers of 10</option>
+          <option value="8-2">Lesson 8-2: Estimate Quotients of Decimals</option>
+          <option value="8-3">Lesson 8-3: Represent Division of Decimals by a Whole Number</option>
+          <option value="8-4">Lesson 8-4: Divide Decimals by Whole Numbers</option>
+          <option value="8-5">Lesson 8-5: Divide Whole Numbers by Decimals</option>
+          <option value="8-6">Lesson 8-6: Divide Decimals by Decimals</option>
+          <option value="Review">Math Probe, Unit 8 Review &amp; Performance Task</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Player Names &amp; Character (Boy / Girl)</label>
+        <div class="player-inputs" id="playerInputs"></div>
+      </div>
+
+      <div class="field-group">
+        <label class="rule-toggle">
+          <input type="checkbox" id="requireAnswerCheck" checked />
+          Require a correct answer before moving the rolled spaces
+        </label>
+      </div>
+
+      <button class="btn btn-primary" id="startGameBtn" type="button" style="width:100%; padding:13px; font-size:1.05rem;">
+        Start Game
+      </button>
+    </section>
+
+    <!-- Main Game Screen -->
+    <main class="arena hidden" id="gameArena">
+      <section class="board-card">
+        <div class="board-wrap" id="boardWrap">
+          <div class="board-grid" id="boardGrid"></div>
+          <svg class="overlay-svg" id="overlaySvg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+          <div class="tokens-layer" id="tokensLayer"></div>
+        </div>
+        <div class="legend">
+          <span><strong>Green Ladders:</strong> Zoom up!</span>
+          <span><strong>Red Chutes:</strong> Whoosh down!</span>
+          <span><strong>Goal:</strong> Reach square 100</span>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel-box">
+          <div class="turn-header">
+            <span class="turn-pill" id="turnPill">
+              <span class="turn-avatar" id="turnAvatar"></span>
+              <span id="turnName">Player 1</span>
+            </span>
+            <span id="rollCountLabel" style="font-size:0.82rem; color:var(--muted); font-weight:700;">Round 1</span>
+          </div>
+
+          <div class="status-banner" id="statusBanner">
+            Click Roll Die to start the turn!
+          </div>
+
+          <div class="die-stage" id="dieStage">
+            <div class="cube" id="cube" role="button" tabindex="0" aria-label="Roll Die">
+              <div class="face face-1"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-2"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-3"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-4"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-5"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+              <div class="face face-6"><span class="pip p1"></span><span class="pip p2"></span><span class="pip p3"></span><span class="pip p4"></span><span class="pip p5"></span><span class="pip p6"></span><span class="pip p7"></span><span class="pip p8"></span><span class="pip p9"></span></div>
+            </div>
+            <div class="die-shadow"></div>
+          </div>
+
+          <button class="btn btn-primary roll-btn" id="rollBtn" type="button">Roll Die</button>
+        </div>
+
+        <div class="panel-box">
+          <h3 style="margin:0 0 10px; font-size:1rem;">Standings &amp; Streaks</h3>
+          <div class="scoreboard" id="scoreboard"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Question Modal -->
+  <div class="modal-backdrop" id="questionModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header-row">
+        <span class="modal-tag" id="questionMeta">Rolled 4 — Solve to Move!</span>
+        <span class="lesson-badge" id="questionLesson">Lesson 8-1</span>
+      </div>
+      <div class="question-text" id="questionPrompt">Question text</div>
+      <div class="choices" id="choicesBox"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+    </div>
+  </div>
+
+  <!-- Question Bank Editor Modal -->
+  <div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <span class="modal-tag">Teacher Question Bank (Unit 8)</span>
+      <p style="margin:4px 0 0; font-size:0.88rem; color:var(--muted);">
+        Format one question per line: <code>Question | Choice A | Choice B | Choice C | Choice D | CorrectIndex(1-4) | Explanation</code>
+      </p>
+      <textarea class="q-editor" id="qEditorArea"></textarea>
+      <div class="modal-actions">
+        <button class="btn" id="resetQuestionsBtn" type="button">Reset Unit 8 Defaults</button>
+        <button class="btn" id="closeEditorBtn" type="button">Cancel</button>
+        <button class="btn btn-primary" id="saveQuestionsBtn" type="button">Save Questions</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner Modal -->
+  <div class="modal-backdrop" id="winnerModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:center;">
+      <span class="modal-tag" style="background:#fef3c7; color:#92400e;">Victory Dance!</span>
+      <div id="winnerAvatar" style="margin:8px auto 4px; width:64px; height:64px; display:grid; place-items:center;"></div>
+      <h2 id="winnerTitle" style="margin:6px 0; font-size:1.6rem;">Player 1 Wins!</h2>
+      <p id="winnerSub" style="color:var(--muted); margin:0 0 18px;">Reached Square 100!</p>
+      <button class="btn btn-primary" id="playAgainBtn" type="button" style="padding:12px 22px; font-size:1rem;">
+        Play Again
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PLAYER_COLORS = ["#2563eb", "#dc2626", "#16a34a", "#9333ea"];
+
+      const LADDERS = {
+        4: 25,
+        13: 46,
+        22: 58,
+        33: 68,
+        42: 79,
+        54: 88,
+        62: 96
+      };
+
+      const CHUTES = {
+        27: 7,
+        39: 18,
+        49: 11,
+        65: 35,
+        76: 44,
+        89: 53,
+        98: 64
+      };
+
+      const FUNNY_SIX = [
+        "Whoa! A 6! Super decimal-division power!",
+        "Lucky 6! Hold onto your math cap!",
+        "Big 6! Zooming like a math rocket!"
+      ];
+
+      const FUNNY_LADDER = [
+        "Wheee! Climbing up the ladder like a ninja!",
+        "Rocket boost! Straight up the ladder!",
+        "High-five! Skipping tons of squares up the ladder!"
+      ];
+
+      const FUNNY_CHUTE = [
+        "Oopsie! Slippery chute—hold on tight!",
+        "Whoooa! Gravity wins this round!",
+        "Slide alert! Watch out for dizzy loops!"
+      ];
+
+      const FUNNY_MISS = [
+        "Oops! Brain freeze—staying right here for a breather!",
+        "Close one! Math gremlins held you back this turn!",
+        "Nice try! Sharpen that pencil and wait for next round!"
+      ];
+
+      // 50 Questions directly from Grade 5 Reveal Math Unit 8 (Divide Decimals)
+      const DEFAULT_QUESTIONS = [
+        // Lesson 8-1: Division Patterns with Decimals and Powers of 10
+        { lesson: "8-1", q: "Find the quotient: 64.2 ÷ 100 = ?", choices: ["0.642", "6.42", "642", "6,420"], answer: 0, tip: "Dividing by 100 shifts the digits 2 places to the right: 64.2 ÷ 100 = 0.642." },
+        { lesson: "8-1", q: "Find the quotient: 64.2 ÷ 0.01 = ?", choices: ["0.642", "6.42", "642", "6,420"], answer: 3, tip: "Dividing by 0.01 shifts the digits 2 places to the left: 64.2 ÷ 0.01 = 6,420." },
+        { lesson: "8-1", q: "Find the quotient: 7.5 ÷ 10 = ?", choices: ["0.075", "0.75", "75", "750"], answer: 1, tip: "Dividing by 10 shifts the digits 1 place to the right: 7.5 ÷ 10 = 0.75." },
+        { lesson: "8-1", q: "Find the quotient: 91.4 ÷ 0.1 = ?", choices: ["9.14", "91.4", "914", "9,140"], answer: 2, tip: "Dividing by 0.1 shifts the digits 1 place to the left: 91.4 ÷ 0.1 = 914." },
+        { lesson: "8-1", q: "Find the quotient: 50.5 ÷ 0.01 = ?", choices: ["0.505", "5.05", "505", "5,050"], answer: 3, tip: "Dividing by 0.01 shifts the digits 2 places to the left: 50.5 ÷ 0.01 = 5,050." },
+        { lesson: "8-1", q: "Find the quotient: 444.8 ÷ 100 = ?", choices: ["0.4448", "4.448", "44.48", "44,480"], answer: 1, tip: "Dividing by 100 shifts the digits 2 places to the right: 444.8 ÷ 100 = 4.448." },
+        { lesson: "8-1", q: "Elisha is buying a trumpet for $145.50. She will make 10 equal payments. How much will each payment be?", choices: ["$1.45", "$14.55", "$145.50", "$1,455.00"], answer: 1, tip: "$145.50 ÷ 10 = $14.55 per payment." },
+        { lesson: "8-1", q: "Danny walked 567.3 miles in 100 days. Michelle walked 567.3 miles by walking 0.1 mile each day. Who walked for more days?", choices: ["Danny (100 days)", "Michelle (5,673 days)", "They walked the same number of days", "Michelle (56.73 days)"], answer: 1, tip: "Michelle walked 567.3 ÷ 0.1 = 5,673 days, which is more than Danny's 100 days." },
+        { lesson: "8-1", q: "Bryson's bicycling club rode 345.5 miles across 10 Saturdays last year. What was the average distance they rode each trip?", choices: ["3.455 miles", "34.55 miles", "345.5 miles", "3,455 miles"], answer: 1, tip: "345.5 ÷ 10 = 34.55 miles per trip." },
+        { lesson: "8-1", q: "Find the value of x that makes the equation true: 7 ÷ 0.01 = 700 ÷ x", choices: ["0.01", "0.1", "1", "10"], answer: 2, tip: "7 ÷ 0.01 = 700, and 700 ÷ 1 = 700, so x = 1." },
+
+        // Lesson 8-2: Estimate Quotients of Decimals
+        { lesson: "8-2", q: "Estimate the quotient using compatible numbers: 29.7 ÷ 0.5", choices: ["About 6", "About 30", "About 60", "About 600"], answer: 2, tip: "Multiply both by 10 to get 297 ÷ 5, then use compatible numbers 300 ÷ 5 = 60." },
+        { lesson: "8-2", q: "Estimate the quotient: 36.8 ÷ 5.7", choices: ["About 4", "About 6", "About 12", "About 60"], answer: 1, tip: "Use compatible numbers 36 ÷ 6 = 6." },
+        { lesson: "8-2", q: "Which is a reasonable calculated quotient for 7.78 ÷ 0.84?", choices: ["92", "9.2", "0.92", "1.92"], answer: 1, tip: "Estimate: 8 ÷ 0.8 = 80 ÷ 8 = 10, so 9.2 is the reasonable quotient." },
+        { lesson: "8-2", q: "Which is a reasonable calculated quotient for 23.4 ÷ 3.2?", choices: ["7.3", "73.3", "70.3", "780.3"], answer: 0, tip: "Estimate: 24 ÷ 3 = 8, so 7.3 is the reasonable quotient." },
+        { lesson: "8-2", q: "Which is a reasonable calculated quotient for 4.2 ÷ 0.96?", choices: ["43.75", "33.75", "4.3", "0.43"], answer: 2, tip: "Since 0.96 is very close to 1, 4.2 ÷ 1 = 4.2, so 4.3 is reasonable." },
+        { lesson: "8-2", q: "Which is a reasonable calculated quotient for 13.2 ÷ 7.4?", choices: ["1.7", "10.7", "17.2", "170.3"], answer: 0, tip: "Estimate: 14 ÷ 7 = 2, so 1.7 is the reasonable quotient." },
+        { lesson: "8-2", q: "Laraine has $13 to spend on songs that cost $1.79 each. About how many songs can she download?", choices: ["About 4 songs", "About 7 songs", "About 13 songs", "About 20 songs"], answer: 1, tip: "$1.79 is close to $2, and $14 ÷ $2 = 7 (or $13 ÷ $1.80 ≈ 7 songs)." },
+        { lesson: "8-2", q: "Janet has $15.37 to spend on school bus rides. Each ride costs $2.25. About how many bus rides can she take?", choices: ["About 3 rides", "About 5 rides", "About 7 rides", "About 15 rides"], answer: 2, tip: "Use compatible numbers: $14 ÷ $2 = 7 rides (7 × $2.25 = $15.75, so about 7 rides)." },
+
+        // Lesson 8-3: Represent Division of Decimals by a Whole Number
+        { lesson: "8-3", q: "Dakotah has $4.80 and wants to put the same amount in each of 4 banks. How much should go in each bank?", choices: ["$0.12", "$1.02", "$1.20", "$12.00"], answer: 2, tip: "4.8 (48 tenths) ÷ 4 = 12 tenths = $1.20 in each bank." },
+        { lesson: "8-3", q: "Gina has 1.83 kilograms of trail mix that she puts equally into 3 bags. How much will each bag weigh?", choices: ["0.061 kg", "0.61 kg", "6.1 kg", "0.63 kg"], answer: 1, tip: "183 hundredths ÷ 3 = 61 hundredths = 0.61 kg." },
+        { lesson: "8-3", q: "What is the quotient? 3.5 ÷ 7 = ?", choices: ["0.05", "0.5", "5", "50"], answer: 1, tip: "35 tenths ÷ 7 = 5 tenths = 0.5." },
+        { lesson: "8-3", q: "What is the quotient? 4.53 ÷ 3 = ?", choices: ["0.151", "1.51", "15.1", "1.15"], answer: 1, tip: "453 hundredths ÷ 3 = 151 hundredths = 1.51." },
+        { lesson: "8-3", q: "What is the quotient? 2.04 ÷ 4 = ?", choices: ["0.51", "5.1", "0.051", "0.54"], answer: 0, tip: "204 hundredths ÷ 4 = 51 hundredths = 0.51." },
+        { lesson: "8-3", q: "Six friends run a relay race that is 3.12 miles long. Each friend runs an equal distance. How many miles does each friend run?", choices: ["0.052 miles", "0.52 miles", "5.2 miles", "0.62 miles"], answer: 1, tip: "312 hundredths ÷ 6 = 52 hundredths = 0.52 miles." },
+        { lesson: "8-3", q: "STEM Connection: Saffron measured 6.5 cups of flour to make 5 equal batches of cupcakes. How many cups of flour are in each batch?", choices: ["0.13 cups", "1.1 cups", "1.3 cups", "13 cups"], answer: 2, tip: "65 tenths ÷ 5 = 13 tenths = 1.3 cups per batch." },
+
+        // Lesson 8-4: Divide Decimals by Whole Numbers
+        { lesson: "8-4", q: "Which shows an equivalent representation of the expression 0.36 ÷ 3?", choices: ["36 ÷ 3", "36 tenths ÷ 3", "36 hundredths ÷ 3", "0.36 ÷ 0.3"], answer: 2, tip: "0.36 is equal to 36 hundredths, so 36 hundredths ÷ 3 is an equivalent representation." },
+        { lesson: "8-4", q: "Which shows an equivalent representation of the expression 2.16 ÷ 4?", choices: ["216 ÷ 4", "21.6 ÷ 4", "216 tenths ÷ 4", "216 hundredths ÷ 4"], answer: 3, tip: "2.16 is equal to 216 hundredths, so 216 hundredths ÷ 4 is equivalent." },
+        { lesson: "8-4", q: "What is the quotient? 0.24 ÷ 8 = ?", choices: ["0.03", "0.3", "3", "0.003"], answer: 0, tip: "24 hundredths ÷ 8 = 3 hundredths = 0.03." },
+        { lesson: "8-4", q: "What is the quotient? 1.26 ÷ 7 = ?", choices: ["0.018", "0.18", "1.8", "18"], answer: 1, tip: "126 hundredths ÷ 7 = 18 hundredths = 0.18." },
+        { lesson: "8-4", q: "What is the quotient? 3.18 ÷ 3 = ?", choices: ["0.106", "1.06", "1.6", "10.6"], answer: 1, tip: "318 hundredths ÷ 3 = 106 hundredths = 1.06." },
+        { lesson: "8-4", q: "Three friends equally split the cost of a large bag of popcorn that cost $6.12. How much did each person pay?", choices: ["$0.24", "$2.04", "$2.40", "$20.40"], answer: 1, tip: "612 hundredths ÷ 3 = 204 hundredths = $2.04." },
+        { lesson: "8-4", q: "A piece of ribbon is 0.64 meter long. Kylie cuts it into 4 equal pieces. How long is each piece?", choices: ["0.016 m", "0.16 m", "1.6 m", "16 m"], answer: 1, tip: "64 hundredths ÷ 4 = 16 hundredths = 0.16 meter." },
+
+        // Lesson 8-5: Divide Whole Numbers by Decimals
+        { lesson: "8-5", q: "Anna has $3 in quarters ($0.25 each). How many quarters does she have? (3 ÷ 0.25)", choices: ["8 quarters", "12 quarters", "15 quarters", "30 quarters"], answer: 1, tip: "Multiply dividend and divisor by 100: 300 ÷ 25 = 12 quarters." },
+        { lesson: "8-5", q: "A restaurant owner ordered 75 meters of foil and uses 0.3 meter to wrap one sandwich. How many sandwiches can she wrap?", choices: ["25 sandwiches", "250 sandwiches", "2,500 sandwiches", "2.5 sandwiches"], answer: 1, tip: "Multiply by 10: 750 ÷ 3 = 250 sandwiches." },
+        { lesson: "8-5", q: "What is the quotient? 84 ÷ 1.2 = ?", choices: ["7", "70", "700", "0.7"], answer: 1, tip: "Multiply dividend and divisor by 10: 840 ÷ 12 = 70." },
+        { lesson: "8-5", q: "What is the quotient? 56 ÷ 3.5 = ?", choices: ["1.6", "14", "16", "160"], answer: 2, tip: "Multiply by 10: 560 ÷ 35 = 16." },
+        { lesson: "8-5", q: "A grocery store packages 24 pounds of almonds into containers holding 0.75 pound each. How many containers can they fill?", choices: ["18 containers", "24 containers", "32 containers", "320 containers"], answer: 2, tip: "Multiply by 100: 2,400 ÷ 75 = 32 containers." },
+        { lesson: "8-5", q: "Melissa has $30 to spend on apples at $1.25 per pound. How many pounds of apples can she buy?", choices: ["20 pounds", "24 pounds", "25 pounds", "30 pounds"], answer: 1, tip: "Multiply by 100: 3,000 ÷ 125 = 24 pounds." },
+        { lesson: "8-5", q: "A car drove 104 miles in 1.6 hours at a constant speed. How fast did the car go?", choices: ["55 mph", "60 mph", "65 mph", "70 mph"], answer: 2, tip: "Multiply by 10: 1,040 ÷ 16 = 65 miles per hour." },
+
+        // Lesson 8-6: Divide Decimals by Decimals
+        { lesson: "8-6", q: "What is the quotient? 10.8 ÷ 1.2 = ?", choices: ["0.9", "9", "90", "8"], answer: 1, tip: "Multiply by 10: 108 ÷ 12 = 9." },
+        { lesson: "8-6", q: "What is the quotient? 5.18 ÷ 0.74 = ?", choices: ["0.7", "6", "7", "70"], answer: 2, tip: "Multiply by 100: 518 ÷ 74 = 7." },
+        { lesson: "8-6", q: "STEM Connection: Saffron has 0.76 kg of dough. Each dinner roll uses 0.04 kg of dough. How many rolls can she make?", choices: ["14 rolls", "18 rolls", "19 rolls", "21 rolls"], answer: 2, tip: "Multiply by 100: 76 ÷ 4 = 19 rolls." },
+        { lesson: "8-6", q: "Elliott has 49.5 yards of fabric to make T-shirts. Each T-shirt needs 4.5 yards. How many T-shirts can Elliott make?", choices: ["9 T-shirts", "10 T-shirts", "11 T-shirts", "12 T-shirts"], answer: 2, tip: "Multiply by 10: 495 ÷ 45 = 11 T-shirts." },
+        { lesson: "8-6", q: "Jess has $13.85 in nickels ($0.05 each). How many nickels does she have?", choices: ["27 nickels", "257 nickels", "277 nickels", "2,770 nickels"], answer: 2, tip: "Multiply by 100: 1,385 ÷ 5 = 277 nickels." },
+        { lesson: "8-6", q: "Sela bought 2.6 pounds of trail mix and spent $15.60. How much does one pound of trail mix cost?", choices: ["$5.00", "$5.50", "$6.00", "$6.25"], answer: 2, tip: "Multiply by 10: 156 ÷ 26 = $6.00 per pound." },
+
+        // Math Probe & Unit Review & Performance Task
+        { lesson: "Review", q: "Math Probe: Without calculating, use place value to find the quotient for 21.76 ÷ 0.80.", choices: ["0.0272", "0.272", "2.72", "27.2"], answer: 3, tip: "21.76 ÷ 0.80 is close to 22 ÷ 0.8, which is slightly larger than 22 ÷ 1 = 22, so 27.2!" },
+        { lesson: "Review", q: "Math Probe: Without calculating, use place value to find the quotient for 0.036 ÷ 0.24.", choices: ["0.15", "0.015", "1.50", "15.0"], answer: 0, tip: "Multiply both by 100: 3.6 ÷ 24 is less than 1 (around 0.15)." },
+        { lesson: "Review", q: "Unit Review: Mr. Blare earns $12.40 an hour. Last week he earned $471.20. How many hours did he work?", choices: ["32 hours", "36 hours", "38 hours", "42 hours"], answer: 2, tip: "Multiply by 10: 4,712 ÷ 124 = 38 hours." },
+        { lesson: "Review", q: "Unit Review: Which equivalent expression uses powers of 10 to help you solve 52.71 ÷ 0.21?", choices: ["5,271 ÷ 21", "5,271 ÷ 0.21", "52.71 ÷ 21", "52.71 ÷ 2.1"], answer: 0, tip: "Multiply both dividend and divisor by 100 (10²) to get 5,271 ÷ 21." },
+        { lesson: "Review", q: "Performance Task: Chef Malory uses 1.4 oz of blue cheese per salad. If he buys a 7 oz container, how many salads can he make?", choices: ["4 salads", "5 salads", "6 salads", "7 salads"], answer: 1, tip: "Multiply by 10: 70 ÷ 14 = 5 salads using the entire 7 oz container." }
+      ];
+
+      const FACE_ROTATIONS = {
+        1: { x: 0,   y: 0 },
+        2: { x: 0,   y: -90 },
+        3: { x: -90, y: 0 },
+        4: { x: 90,  y: 0 },
+        5: { x: 0,   y: 90 },
+        6: { x: 0,   y: 180 }
+      };
+
+      let playerCount = 2;
+      let playerConfigs = [
+        { name: "Player 1", gender: "boy" },
+        { name: "Player 2", gender: "girl" },
+        { name: "Player 3", gender: "boy" },
+        { name: "Player 4", gender: "girl" }
+      ];
+      let players = [];
+      let currentTurn = 0;
+      let turnNumber = 1;
+      let requireAnswer = true;
+      let isBusy = false;
+      let muted = false;
+      let spins = { x: 0, y: 0 };
+      let questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+      let activeLessonFilter = "ALL";
+      let questionPool = [];
+      let audioCtx = null;
+
+      // DOM elements
+      const setupPanel = document.getElementById("setupPanel");
+      const gameArena = document.getElementById("gameArena");
+      const countPills = document.getElementById("countPills");
+      const lessonFilter = document.getElementById("lessonFilter");
+      const playerInputs = document.getElementById("playerInputs");
+      const requireAnswerCheck = document.getElementById("requireAnswerCheck");
+      const startGameBtn = document.getElementById("startGameBtn");
+      const newGameBtn = document.getElementById("newGameBtn");
+      const soundBtn = document.getElementById("soundBtn");
+      const editQuestionsBtn = document.getElementById("editQuestionsBtn");
+
+      const boardGrid = document.getElementById("boardGrid");
+      const overlaySvg = document.getElementById("overlaySvg");
+      const tokensLayer = document.getElementById("tokensLayer");
+      const scoreboard = document.getElementById("scoreboard");
+      const turnAvatar = document.getElementById("turnAvatar");
+      const turnName = document.getElementById("turnName");
+      const rollCountLabel = document.getElementById("rollCountLabel");
+      const statusBanner = document.getElementById("statusBanner");
+
+      const dieStage = document.getElementById("dieStage");
+      const cube = document.getElementById("cube");
+      const rollBtn = document.getElementById("rollBtn");
+
+      const questionModal = document.getElementById("questionModal");
+      const questionMeta = document.getElementById("questionMeta");
+      const questionLesson = document.getElementById("questionLesson");
+      const questionPrompt = document.getElementById("questionPrompt");
+      const choicesBox = document.getElementById("choicesBox");
+      const feedbackBox = document.getElementById("feedbackBox");
+
+      const editorModal = document.getElementById("editorModal");
+      const qEditorArea = document.getElementById("qEditorArea");
+      const saveQuestionsBtn = document.getElementById("saveQuestionsBtn");
+      const resetQuestionsBtn = document.getElementById("resetQuestionsBtn");
+      const closeEditorBtn = document.getElementById("closeEditorBtn");
+
+      const winnerModal = document.getElementById("winnerModal");
+      const winnerAvatar = document.getElementById("winnerAvatar");
+      const winnerTitle = document.getElementById("winnerTitle");
+      const winnerSub = document.getElementById("winnerSub");
+      const playAgainBtn = document.getElementById("playAgainBtn");
+
+      function formatMathHtml(str) {
+        const escaped = String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        return escaped.replace(/(^|[\s(\/=<>])(\d+|\?)\/(\d+|\?)(?=$|[\s).,?!;:<>=])/g, function (_, prefix, num, den) {
+          return `${prefix}<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+        });
+      }
+
+      function pickFunny(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      // Little Boy & Little Girl SVG Character Generator
+      function createKidSvg(gender, shirtColor, mood = "happy", size = 36) {
+        const isGirl = gender === "girl";
+        const hairColor = isGirl ? "#5c2d16" : "#3b2314";
+        const skinColor = "#ffdbac";
+        const mouthPath =
+          mood === "oops"
+            ? `<path d="M 16 25 Q 20 21 24 25" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round"/>`
+            : `<path d="M 16 23 Q 20 27.5 24 23" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round"/>`;
+
+        const girlBackHair = isGirl
+          ? `
+            <circle cx="11.5" cy="17" r="4.5" fill="${hairColor}"/>
+            <circle cx="28.5" cy="17" r="4.5" fill="${hairColor}"/>
+            <circle cx="11.5" cy="12.5" r="2.2" fill="#ec4899"/>
+            <circle cx="28.5" cy="12.5" r="2.2" fill="#ec4899"/>
+          `
+          : "";
+
+        const hairTop = isGirl
+          ? `
+            <path d="M 11 16 C 11 8, 29 8, 29 16 C 26 12.5, 14 12.5, 11 16 Z" fill="${hairColor}"/>
+          `
+          : `
+            <path d="M 11 16 C 11 8, 29 8, 29 16 L 27 12.5 L 23.5 15 L 20 11.5 L 16.5 15 L 13 12.5 Z" fill="${hairColor}"/>
+          `;
+
+        const outfit = isGirl
+          ? `
+            <path d="M 12 37 L 15 28.5 L 25 28.5 L 28 37 Z" fill="${shirtColor}" stroke="#fff" stroke-width="1.2"/>
+          `
+          : `
+            <rect x="13.5" y="28.5" width="13" height="8.5" rx="3" fill="${shirtColor}" stroke="#fff" stroke-width="1.2"/>
+          `;
+
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">
+            ${girlBackHair}
+            <line x1="16.5" y1="36.5" x2="16.5" y2="39.5" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="23.5" y1="36.5" x2="23.5" y2="39.5" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+            ${outfit}
+            <circle cx="20" cy="18.5" r="8.5" fill="${skinColor}" stroke="#92400e" stroke-width="1"/>
+            <circle cx="16.8" cy="18" r="1.4" fill="#0f172a"/>
+            <circle cx="23.2" cy="18" r="1.4" fill="#0f172a"/>
+            <circle cx="14.5" cy="21" r="1.8" fill="#fda4af" opacity="0.7"/>
+            <circle cx="25.5" cy="21" r="1.8" fill="#fda4af" opacity="0.7"/>
+            ${mouthPath}
+            ${hairTop}
+          </svg>
+        `;
+      }
+
+      // Sound Effects (Web Audio API)
+      function getAudio() {
+        if (muted) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, duration = 0.08, type = "sine", delay = 0, vol = 0.08) {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t = ctx.currentTime + delay;
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + duration + 0.01);
+      }
+
+      function playLadderSound() {
+        [392, 493.88, 587.33, 783.99, 987.77].forEach((f, i) => playTone(f, 0.14, "triangle", i * 0.065, 0.1));
+      }
+
+      function playChuteSound() {
+        [587.33, 493.88, 392, 293.66, 220].forEach((f, i) => playTone(f, 0.14, "sawtooth", i * 0.065, 0.075));
+      }
+
+      function playWinSound() {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, 0.22, "triangle", i * 0.09, 0.11));
+      }
+
+      // Setup UI
+      function renderPlayerInputs() {
+        playerInputs.innerHTML = "";
+        for (let i = 0; i < playerCount; i++) {
+          const cfg = playerConfigs[i];
+          const row = document.createElement("div");
+          row.className = "player-input-row";
+          row.innerHTML = `
+            <span class="avatar-preview" id="preview-${i}">${createKidSvg(cfg.gender, PLAYER_COLORS[i], "happy", 32)}</span>
+            <input type="text" maxlength="18" value="${cfg.name.replace(/"/g, "&quot;")}" placeholder="Enter student name..." aria-label="Player ${i + 1} name" />
+            <div class="gender-toggle" role="group" aria-label="Player ${i + 1} character gender">
+              <button type="button" class="gender-btn boy ${cfg.gender === "boy" ? "active" : ""}" data-idx="${i}" data-gender="boy">👦 Boy</button>
+              <button type="button" class="gender-btn girl ${cfg.gender === "girl" ? "active" : ""}" data-idx="${i}" data-gender="girl">👧 Girl</button>
+            </div>
+          `;
+          const inputEl = row.querySelector("input");
+          inputEl.addEventListener("input", () => {
+            playerConfigs[i].name = inputEl.value;
+          });
+          row.querySelectorAll(".gender-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const g = btn.dataset.gender;
+              playerConfigs[i].gender = g;
+              row.querySelectorAll(".gender-btn").forEach((b) => b.classList.toggle("active", b === btn));
+              document.getElementById(`preview-${i}`).innerHTML = createKidSvg(g, PLAYER_COLORS[i], "happy", 32);
+              playTone(g === "girl" ? 659.25 : 523.25, 0.08, "triangle", 0, 0.07);
+            });
+          });
+          playerInputs.appendChild(row);
+        }
+      }
+
+      countPills.addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill");
+        if (!btn) return;
+        playerCount = Number(btn.dataset.count);
+        countPills.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p === btn));
+        renderPlayerInputs();
+      });
+
+      // Board Coordinates (1 at bottom-left, boustrophedon/serpentine up to 100 at top-left)
+      function getSquareCenter(sq) {
+        const idx = sq - 1;
+        const rowFromBottom = Math.floor(idx / 10);
+        const colInRow = idx % 10;
+        const col = rowFromBottom % 2 === 0 ? colInRow : 9 - colInRow;
+        const rowFromTop = 9 - rowFromBottom;
+        return {
+          x: (col + 0.5) * 100,
+          y: (rowFromTop + 0.5) * 100
+        };
+      }
+
+      function buildBoard() {
+        boardGrid.innerHTML = "";
+        for (let rowFromTop = 0; rowFromTop < 10; rowFromTop++) {
+          const rowFromBottom = 9 - rowFromTop;
+          for (let col = 0; col < 10; col++) {
+            const actualCol = rowFromBottom % 2 === 0 ? col : 9 - col;
+            const sq = rowFromBottom * 10 + actualCol + 1;
+            const cell = document.createElement("div");
+            cell.id = `cell-${sq}`;
+            cell.className = `cell c${(rowFromTop + col) % 4}`;
+            if (sq === 1) cell.classList.add("start-cell");
+            if (sq === 100) cell.classList.add("goal-cell");
+
+            let tagHtml = "";
+            if (sq === 100) tagHtml = `<span class="cell-tag goal">FINISH</span>`;
+            else if (LADDERS[sq]) tagHtml = `<span class="cell-tag ladder">↑ ${LADDERS[sq]}</span>`;
+            else if (CHUTES[sq]) tagHtml = `<span class="cell-tag chute">↓ ${CHUTES[sq]}</span>`;
+
+            cell.innerHTML = `<span class="cell-num">${sq}</span>${tagHtml}`;
+            boardGrid.appendChild(cell);
+          }
+        }
+        drawChutesAndLadders();
+      }
+
+      function flashSquare(sq) {
+        const cell = document.getElementById(`cell-${sq}`);
+        if (!cell) return;
+        cell.classList.add("step-flash");
+        setTimeout(() => cell.classList.remove("step-flash"), 250);
+      }
+
+      function drawChutesAndLadders() {
+        let svgParts = "";
+
+        Object.entries(LADDERS).forEach(([fromStr, to]) => {
+          const a = getSquareCenter(Number(fromStr));
+          const b = getSquareCenter(to);
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const len = Math.hypot(dx, dy);
+          const nx = (-dy / len) * 14;
+          const ny = (dx / len) * 14;
+
+          svgParts += `
+            <line x1="${a.x + nx}" y1="${a.y + ny}" x2="${b.x + nx}" y2="${b.y + ny}" stroke="#15803d" stroke-width="6" stroke-linecap="round" opacity="0.82" />
+            <line x1="${a.x - nx}" y1="${a.y - ny}" x2="${b.x - nx}" y2="${b.y - ny}" stroke="#15803d" stroke-width="6" stroke-linecap="round" opacity="0.82" />
+          `;
+          const steps = Math.max(3, Math.floor(len / 55));
+          for (let s = 1; s < steps; s++) {
+            const t = s / steps;
+            const rx = a.x + dx * t;
+            const ry = a.y + dy * t;
+            svgParts += `<line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round" opacity="0.9" />`;
+          }
+        });
+
+        Object.entries(CHUTES).forEach(([fromStr, to]) => {
+          const a = getSquareCenter(Number(fromStr));
+          const b = getSquareCenter(to);
+          const mx = (a.x + b.x) / 2 + (a.y - b.y) * 0.16;
+          const my = (a.y + b.y) / 2 + (b.x - a.x) * 0.16;
+          svgParts += `
+            <path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round" opacity="0.72" />
+            <path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="#fca5a5" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round" opacity="0.95" />
+          `;
+        });
+
+        overlaySvg.innerHTML = svgParts;
+      }
+
+      function renderTokens() {
+        tokensLayer.innerHTML = "";
+        players.forEach((p, idx) => {
+          const el = document.createElement("div");
+          el.className = "kid-token";
+          el.id = `token-${idx}`;
+          el.innerHTML = `
+            ${createKidSvg(p.gender, p.color, p.mood || "happy", 34)}
+            <span class="kid-tag" style="background:${p.color}">${p.name.slice(0, 7)}</span>
+          `;
+          tokensLayer.appendChild(el);
+        });
+        positionTokens();
+      }
+
+      function updateTokenMood(playerIdx, mood) {
+        const p = players[playerIdx];
+        p.mood = mood;
+        const el = document.getElementById(`token-${playerIdx}`);
+        if (!el) return;
+        const svgEl = el.querySelector("svg");
+        if (svgEl) {
+          const temp = document.createElement("div");
+          temp.innerHTML = createKidSvg(p.gender, p.color, mood, 34);
+          svgEl.replaceWith(temp.firstElementChild);
+        }
+      }
+
+      function triggerHopAnimation(playerIdx, animClass = "hopping") {
+        const el = document.getElementById(`token-${playerIdx}`);
+        if (!el) return;
+        el.classList.remove("hopping", "sliding");
+        void el.offsetWidth;
+        el.classList.add(animClass);
+        setTimeout(() => el.classList.remove(animClass), animClass === "sliding" ? 560 : 250);
+      }
+
+      function positionTokens() {
+        const offsets = [
+          [-16, -14],
+          [16, -14],
+          [-16, 14],
+          [16, 14]
+        ];
+        players.forEach((p, idx) => {
+          const el = document.getElementById(`token-${idx}`);
+          if (!el) return;
+          el.classList.toggle("active-turn", idx === currentTurn);
+          const center = getSquareCenter(p.pos);
+          const [ox, oy] = offsets[idx];
+          el.style.left = `${(center.x + ox) / 10}%`;
+          el.style.top = `${(center.y + oy) / 10}%`;
+        });
+      }
+
+      function updateSidebar() {
+        const active = players[currentTurn];
+        turnAvatar.innerHTML = createKidSvg(active.gender, active.color, active.mood || "happy", 24);
+        turnName.textContent = `${active.name}'s Turn (${active.gender === "girl" ? "Girl" : "Boy"})`;
+        rollCountLabel.textContent = `Round ${turnNumber}`;
+
+        scoreboard.innerHTML = "";
+        players.forEach((p, idx) => {
+          const row = document.createElement("div");
+          row.className = "score-row" + (idx === currentTurn ? " active" : "");
+          const streakHtml = p.streak > 1 ? `<span class="streak-badge">🔥 ${p.streak}x</span>` : "";
+          row.innerHTML = `
+            <span class="score-left">
+              ${createKidSvg(p.gender, p.color, p.mood || "happy", 24)}
+              <span>${p.name}</span>
+            </span>
+            <span class="score-right">
+              ${streakHtml}
+              <span>Sq <strong>${p.pos}</strong></span>
+            </span>
+          `;
+          scoreboard.appendChild(row);
+        });
+      }
+
+      function setStatus(text, tone = "") {
+        statusBanner.className = "status-banner" + (tone ? ` ${tone}` : "");
+        statusBanner.textContent = text;
+      }
+
+      function getFilteredQuestions() {
+        if (activeLessonFilter === "ALL") return questions;
+        const subset = questions.filter((q) => q.lesson === activeLessonFilter);
+        return subset.length > 0 ? subset : questions;
+      }
+
+      function nextQuestion() {
+        if (questionPool.length === 0) {
+          questionPool = [...getFilteredQuestions()].sort(() => Math.random() - 0.5);
+        }
+        return questionPool.pop();
+      }
+
+      function askQuestion(rollValue, callback) {
+        const item = nextQuestion();
+        const actor = players[currentTurn];
+        questionMeta.textContent = `${actor.name} rolled a ${rollValue} — Solve to hop ${rollValue} ${rollValue === 1 ? "step" : "steps"}!`;
+        questionLesson.textContent = item.lesson === "Review" ? "Unit 8 Review" : `Lesson ${item.lesson}`;
+        questionPrompt.innerHTML = formatMathHtml(item.q);
+        choicesBox.innerHTML = "";
+        feedbackBox.className = "feedback-box";
+        feedbackBox.innerHTML = "";
+
+        item.choices.forEach((choiceText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.innerHTML = `<span>${String.fromCharCode(65 + idx)}.</span> <span>${formatMathHtml(choiceText)}</span>`;
+          btn.addEventListener("click", () => {
+            choicesBox.querySelectorAll("button").forEach((b) => (b.disabled = true));
+            const isCorrect = idx === item.answer;
+            btn.classList.add(isCorrect ? "correct" : "wrong");
+            if (!isCorrect && choicesBox.children[item.answer]) {
+              choicesBox.children[item.answer].classList.add("correct");
+            }
+
+            if (isCorrect) {
+              actor.streak += 1;
+              updateTokenMood(currentTurn, "happy");
+            } else {
+              actor.streak = 0;
+              updateTokenMood(currentTurn, "oops");
+            }
+            updateSidebar();
+
+            feedbackBox.className = "feedback-box show " + (isCorrect ? "ok" : "bad");
+            feedbackBox.innerHTML = isCorrect
+              ? `Awesome! ${actor.name} hops ${rollValue} ${rollValue === 1 ? "step" : "steps"}!`
+              : `Oops! ${formatMathHtml(item.tip)} ${actor.name} stays on Square ${actor.pos}.`;
+
+            if (isCorrect) {
+              playTone(587.33, 0.12, "sine", 0, 0.09);
+              playTone(880, 0.18, "sine", 0.08, 0.09);
+            } else {
+              playTone(220, 0.22, "sawtooth", 0, 0.07);
+            }
+
+            setTimeout(() => {
+              questionModal.classList.remove("open");
+              callback(isCorrect);
+            }, 1600);
+          });
+          choicesBox.appendChild(btn);
+        });
+
+        questionModal.classList.add("open");
+      }
+
+      async function movePlayerSteps(playerIdx, steps) {
+        const p = players[playerIdx];
+        updateTokenMood(playerIdx, "happy");
+        for (let s = 0; s < steps; s++) {
+          if (p.pos < 100) {
+            p.pos += 1;
+            positionTokens();
+            triggerHopAnimation(playerIdx, "hopping");
+            flashSquare(p.pos);
+            setStatus(`${p.name} hops to Square ${p.pos} (step ${s + 1} of ${steps})!`, "good");
+            updateSidebar();
+            playTone(340 + s * 55, 0.07, "triangle", 0, 0.08);
+            await new Promise((r) => setTimeout(r, 310));
+          }
+        }
+
+        // Check Ladder or Chute
+        if (LADDERS[p.pos]) {
+          const target = LADDERS[p.pos];
+          updateTokenMood(playerIdx, "happy");
+          setStatus(`${pickFunny(FUNNY_LADDER)} ${p.name}: ${p.pos} → ${target}!`, "funny");
+          playLadderSound();
+          triggerHopAnimation(playerIdx, "hopping");
+          await new Promise((r) => setTimeout(r, 450));
+          p.pos = target;
+          positionTokens();
+          flashSquare(p.pos);
+          updateSidebar();
+          await new Promise((r) => setTimeout(r, 260));
+        } else if (CHUTES[p.pos]) {
+          const target = CHUTES[p.pos];
+          updateTokenMood(playerIdx, "oops");
+          setStatus(`${pickFunny(FUNNY_CHUTE)} ${p.name}: ${p.pos} → ${target}!`, "warn");
+          playChuteSound();
+          triggerHopAnimation(playerIdx, "sliding");
+          await new Promise((r) => setTimeout(r, 520));
+          p.pos = target;
+          positionTokens();
+          flashSquare(p.pos);
+          updateSidebar();
+          await new Promise((r) => setTimeout(r, 260));
+        }
+
+        // Check Win
+        if (p.pos >= 100) {
+          p.pos = 100;
+          updateTokenMood(playerIdx, "happy");
+          positionTokens();
+          updateSidebar();
+          playWinSound();
+          winnerAvatar.innerHTML = createKidSvg(p.gender, p.color, "happy", 56);
+          winnerTitle.textContent = `${p.name} Wins!`;
+          winnerSub.textContent = `${p.gender === "girl" ? "She" : "He"} mastered Unit 8 Divide Decimals and reached Square 100!`;
+          winnerModal.classList.add("open");
+          isBusy = false;
+          rollBtn.disabled = false;
+          return;
+        }
+
+        advanceTurn();
+      }
+
+      function advanceTurn() {
+        currentTurn = (currentTurn + 1) % players.length;
+        if (currentTurn === 0) turnNumber += 1;
+        updateSidebar();
+        setStatus(`Ready for ${players[currentTurn].name} to roll!`);
+        isBusy = false;
+        rollBtn.disabled = false;
+      }
+
+      function randomDie() {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint32Array(1);
+          window.crypto.getRandomValues(arr);
+          return (arr[0] % 6) + 1;
+        }
+        return Math.floor(Math.random() * 6) + 1;
+      }
+
+      function handleRoll() {
+        if (isBusy) return;
+        isBusy = true;
+        rollBtn.disabled = true;
+        dieStage.classList.add("rolling");
+        cube.classList.remove("landed");
+
+        const active = players[currentTurn];
+        setStatus(`${active.name} is rolling the die...`);
+
+        const roll = randomDie();
+        spins.x += 2 + Math.floor(Math.random() * 2);
+        spins.y += 2 + Math.floor(Math.random() * 2);
+
+        let ticks = 0;
+        const ticker = setInterval(() => {
+          ticks++;
+          playTone(360 + ticks * 40, 0.045, "triangle", 0, 0.07);
+          if (ticks >= 5) clearInterval(ticker);
+        }, 105);
+
+        const rot = FACE_ROTATIONS[roll];
+        cube.style.transform = `rotateX(${rot.x + spins.x * 360}deg) rotateY(${rot.y + spins.y * 360}deg)`;
+
+        setTimeout(() => {
+          clearInterval(ticker);
+          dieStage.classList.remove("rolling");
+          cube.classList.add("landed");
+          playTone(roll === 6 ? 784 : 523.25, 0.16, "sine", 0, 0.09);
+
+          setStatus(
+            roll === 6 ? `${pickFunny(FUNNY_SIX)} (Rolled 6)` : `${active.name} rolled a ${roll}!`,
+            roll === 6 ? "funny" : ""
+          );
+
+          if (requireAnswer) {
+            setTimeout(() => {
+              askQuestion(roll, (passed) => {
+                if (passed) {
+                  setStatus(`${active.name} got it right! Hopping ${roll} ${roll === 1 ? "step" : "steps"}...`, "good");
+                  movePlayerSteps(currentTurn, roll);
+                } else {
+                  setStatus(`${pickFunny(FUNNY_MISS)} (${active.name} stays on Square ${active.pos}).`, "warn");
+                  setTimeout(advanceTurn, 950);
+                }
+              });
+            }, 460);
+          } else {
+            setTimeout(() => movePlayerSteps(currentTurn, roll), 460);
+          }
+        }, 680);
+      }
+
+      // Start & Navigation
+      startGameBtn.addEventListener("click", () => {
+        const inputs = [...playerInputs.querySelectorAll("input")];
+        players = inputs.map((inp, idx) => {
+          const cleanName = inp.value.trim() || `Player ${idx + 1}`;
+          playerConfigs[idx].name = cleanName;
+          return {
+            name: cleanName,
+            gender: playerConfigs[idx].gender,
+            color: PLAYER_COLORS[idx],
+            pos: 1,
+            streak: 0,
+            mood: "happy"
+          };
+        });
+        activeLessonFilter = lessonFilter.value;
+        requireAnswer = requireAnswerCheck.checked;
+        currentTurn = 0;
+        turnNumber = 1;
+        isBusy = false;
+        rollBtn.disabled = false;
+        questionPool = [];
+
+        setupPanel.classList.add("hidden");
+        gameArena.classList.remove("hidden");
+        buildBoard();
+        renderTokens();
+        updateSidebar();
+        setStatus(`Ready for ${players[0].name} to roll!`);
+      });
+
+      newGameBtn.addEventListener("click", () => {
+        winnerModal.classList.remove("open");
+        gameArena.classList.add("hidden");
+        setupPanel.classList.remove("hidden");
+        renderPlayerInputs();
+      });
+
+      playAgainBtn.addEventListener("click", () => {
+        winnerModal.classList.remove("open");
+        players.forEach((p) => {
+          p.pos = 1;
+          p.streak = 0;
+          p.mood = "happy";
+        });
+        currentTurn = 0;
+        turnNumber = 1;
+        isBusy = false;
+        rollBtn.disabled = false;
+        questionPool = [];
+        renderTokens();
+        updateSidebar();
+        setStatus(`Rematch! Ready for ${players[0].name} to roll!`);
+      });
+
+      soundBtn.addEventListener("click", () => {
+        muted = !muted;
+        soundBtn.textContent = muted ? "Sound: Muted" : "Sound: On";
+      });
+
+      rollBtn.addEventListener("click", handleRoll);
+      cube.addEventListener("click", handleRoll);
+      cube.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleRoll();
+        }
+      });
+
+      // Question Editor
+      function serializeQuestions(list) {
+        return list
+          .map((item) => `${item.q} | ${item.choices.join(" | ")} | ${item.answer + 1} | ${item.tip}`)
+          .join("\n");
+      }
+
+      editQuestionsBtn.addEventListener("click", () => {
+        qEditorArea.value = serializeQuestions(questions);
+        editorModal.classList.add("open");
+      });
+
+      closeEditorBtn.addEventListener("click", () => editorModal.classList.remove("open"));
+
+      resetQuestionsBtn.addEventListener("click", () => {
+        qEditorArea.value = serializeQuestions(DEFAULT_QUESTIONS);
+      });
+
+      saveQuestionsBtn.addEventListener("click", () => {
+        const lines = qEditorArea.value
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean);
+        const parsed = [];
+        for (const line of lines) {
+          const parts = line.split("|").map((p) => p.trim());
+          if (parts.length >= 6) {
+            const ansIdx = Math.min(4, Math.max(1, Number(parts[5]) || 1)) - 1;
+            parsed.push({
+              lesson: "Custom",
+              q: parts[0],
+              choices: [parts[1], parts[2], parts[3], parts[4]],
+              answer: ansIdx,
+              tip: parts[6] || "Review the decimal division steps and try again!"
+            });
+          }
+        }
+        if (parsed.length > 0) {
+          questions = parsed;
+          activeLessonFilter = "ALL";
+          questionPool = [];
+          editorModal.classList.remove("open");
+          setStatus(`Saved ${questions.length} custom questions!`, "good");
+        }
+      });
+
+      renderPlayerInputs();
+    })();
+  </script>
+</body>
+</html>
